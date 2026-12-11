@@ -54,7 +54,9 @@ Examples:
 }
 
 func runServer() {
-	server.Start()
+	if err := server.Start(); err != nil {
+		log.Fatal(err)
+	}
 }
 
 func runClient(args []string) {

@@ -1,7 +1,7 @@
 package server
 
-func Start() {
+func Start() error {
 	clientManager := NewClientManager()
 	portManager := NewPortManager(9000, 9999)
-	InitializeServer(clientManager, portManager)
+	return InitializeServer(clientManager, portManager)
 }
