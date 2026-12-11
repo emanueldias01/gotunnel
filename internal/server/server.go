@@ -1,16 +1,23 @@
 package server
 
 import (
+	"crypto/tls"
+	"fmt"
 	"log"
 	"net"
+
+	"github.com/emanueldias01/gotunnel/internal/common"
 )
 
-func InitializeServer(manager *ClientManager, pm *PortManager) {
-	listener, err := net.Listen("tcp", ":3000")
-
+func InitializeServer(manager *ClientManager, pm *PortManager) error {
+	tlsConfig, err := common.NewServerTLSConfig()
 	if err != nil {
-		log.Fatal("Error in initializer tunnel server")
-		log.Fatal(err)
+		return fmt.Errorf("generate automatic TLS certificate: %w", err)
+	}
+
+	listener, err := tls.Listen("tcp", ":3000", tlsConfig)
+	if err != nil {
+		return fmt.Errorf("start TLS tunnel server: %w", err)
 	}
 
 	for _, ip := range localIPv4Addresses() {

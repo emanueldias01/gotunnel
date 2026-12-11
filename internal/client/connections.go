@@ -2,6 +2,7 @@ package client
 
 import (
 	"bufio"
+	"crypto/tls"
 	"fmt"
 	"log"
 	"net"
@@ -13,7 +14,11 @@ import (
 
 func ConnectServer(host string, port string) (*yamux.Session, error) {
 	tunnelAddress := net.JoinHostPort(host, port)
-	conn, err := net.Dial("tcp", tunnelAddress)
+	conn, err := tls.Dial("tcp", tunnelAddress, &tls.Config{
+		// The server creates its own certificate, so no external trust anchor is available.
+		InsecureSkipVerify: true,
+		MinVersion:         tls.VersionTLS12,
+	})
 	if err != nil {
 		return nil, fmt.Errorf("tunnel connection error: %w", err)
 	}

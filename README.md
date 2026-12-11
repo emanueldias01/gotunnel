@@ -56,4 +56,6 @@ curl http://localhost:9000/ping
 
 ## Security
 
-The current tunnel has no authentication or TLS. Do not expose it to untrusted networks without adding appropriate protections.
+The tunnel connection is encrypted with TLS automatically. The server generates an ephemeral self-signed certificate in memory when it starts; no certificate setup is required, and the CLI usage is unchanged.
+
+Because the client has no externally trusted certificate to verify, it does not authenticate the server. TLS protects tunnel traffic from passive inspection, but an active man-in-the-middle could impersonate the server. Do not expose the tunnel to untrusted networks if server identity verification is required.
